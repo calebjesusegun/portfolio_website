@@ -1,0 +1,264 @@
+---
+const skills = [
+  { name: "Flutter", icon: "📱", color: "#02569B" },
+  { name: "Firebase", icon: "🔥", color: "#FFCA28" },
+  { name: "TypeScript", icon: "📘", color: "#3178C6" },
+  { name: "REST APIs", icon: "🔗", color: "#00cec9" },
+  { name: "Git", icon: "🔀", color: "#F05032" },
+  { name: "CI/CD", icon: "🚀", color: "#fd7014" },
+  { name: "Figma", icon: "🎨", color: "#A259FF" },
+];
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      <p class="section-subtitle">
+        Passionate about creating beautiful, performant mobile experiences
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-image-wrapper animate-on-scroll">
+        <div class="about-image-container">
+          <div class="about-avatar">
+            <img src="/profile2.png" alt="Caleb Jesusegun profile photo" class="about-photo" />
+          </div>
+          <div class="image-decoration decoration-1"></div>
+          <div class="image-decoration decoration-2"></div>
+        </div>
+
+        <div class="experience-card">
+          <span class="exp-number">5+</span>
+          <span class="exp-label">Years of<br/>Experience</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="about-text animate-on-scroll">
+          <h3 class="about-heading">
+            Mobile Developer &<br/>
+            <span class="gradient-text">Technical Writer</span>
+          </h3>
+          <p>
+            Hey there! I'm Caleb, a mobile engineer with a passion for building 
+            apps that users love. I specialize in cross-platform development with 
+            <strong>Flutter</strong> and currently I am expanding my expertise into 
+            full-stack development using server-side <strong>Dart</strong>.
+          </p>
+          <p>
+            When I'm not coding, I write technical articles about mobile development, 
+            architecture patterns, and the latest trends in the mobile ecosystem. 
+            I believe in sharing knowledge and helping other developers grow.
+          </p>
+        </div>
+
+        <div class="skills-grid animate-on-scroll">
+          {skills.map((skill) => (
+            <div class="skill-chip">
+              <span class="skill-icon">{skill.icon}</span>
+              <span class="skill-name">{skill.name}</span>
+            </div>
+          ))}
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-bg);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-4xl);
+    align-items: center;
+  }
+
+  /* Image Side */
+  .about-image-wrapper {
+    position: relative;
+  }
+
+  .about-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .about-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(145deg, #f0ecff 0%, #fff0e6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--color-white);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-decoration {
+    position: absolute;
+    border-radius: var(--radius-xl);
+    z-index: 1;
+  }
+
+  .decoration-1 {
+    width: 100%;
+    height: 100%;
+    background: var(--color-gradient-1);
+    top: 12px;
+    left: 12px;
+    opacity: 0.15;
+  }
+
+  .decoration-2 {
+    width: 60px;
+    height: 60px;
+    background: var(--color-gradient-3);
+    top: -15px;
+    right: -15px;
+    border-radius: var(--radius-md);
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  .experience-card {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--color-white);
+    padding: var(--space-lg) var(--space-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    z-index: 4;
+    border: 1px solid var(--color-border);
+  }
+
+  .exp-number {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-black);
+    background: var(--color-gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .exp-label {
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+    font-weight: var(--fw-medium);
+    line-height: 1.3;
+  }
+
+  /* Content Side */
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .about-heading {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-extrabold);
+    margin-bottom: var(--space-lg);
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    line-height: var(--lh-body);
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-text strong {
+    color: var(--color-text);
+    font-weight: var(--fw-semibold);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    transition: all var(--transition-base);
+    cursor: default;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon {
+    font-size: 1.1rem;
+  }
+
+  .skill-name {
+    color: var(--color-text);
+  }
+
+
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-3xl);
+    }
+
+    .about-image-container {
+      max-width: 320px;
+    }
+
+    .experience-card {
+      bottom: -10px;
+      right: -10px;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .exp-number {
+      font-size: var(--fs-h2);
+    }
+  }
+</style>
