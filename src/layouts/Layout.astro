@@ -55,53 +55,8 @@ const {
       });
     }, { passive: true });
 
-    // Contact form — Netlify AJAX submission
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('.btn-submit') as HTMLElement | null;
-      const formData = new FormData(form);
-
-      if (btn) {
-        btn.innerHTML = 'Sending...';
-        btn.setAttribute('disabled', 'true');
-      }
-
-      try {
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData as any).toString(),
-        });
-
-        if (response.ok) {
-          if (btn) {
-            btn.innerHTML = '✓ Message Sent!';
-            btn.style.background = 'linear-gradient(135deg, #00cec9, #10B981)';
-          }
-          form.reset();
-          setTimeout(() => {
-            if (btn) {
-              btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
-              btn.style.background = '';
-              btn.removeAttribute('disabled');
-            }
-          }, 3000);
-        } else {
-          throw new Error('Form submission failed');
-        }
-      } catch (error) {
-        if (btn) {
-          btn.innerHTML = '✗ Error — Try Again';
-          btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
-          btn.removeAttribute('disabled');
-          setTimeout(() => {
-            btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message';
-            btn.style.background = '';
-          }, 3000);
-        }
-      }
-    });
+    // Contact form — let Netlify handle submission natively
+    // No JavaScript override needed — the form POSTs directly to Netlify
   </script>
 </body>
 </html>
